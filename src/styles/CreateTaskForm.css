@@ -1,0 +1,48 @@
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-form label {
+  color: #44403c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.todo-form input,
+.todo-form textarea {
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  font: inherit;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  resize: vertical;
+  width: 100%;
+}
+
+.todo-form input:focus,
+.todo-form textarea:focus {
+  border-color: #f97316;
+  outline: 2px solid #fed7aa;
+}
+
+.todo-form button {
+  background: #ea580c;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+
+.todo-form button:hover:not(:disabled) {
+  background: #c2410c;
+}
+
+.todo-form button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}

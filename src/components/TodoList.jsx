@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ApiError, createTask, getTasks } from '../api'
+import { ApiError, createTask, deleteTask, getTasks } from '../api'
 import CreateTaskForm from './CreateTaskForm.jsx'
 import TaskList from './TaskList.jsx'
 import '../styles/TodoList.css'
@@ -14,6 +14,7 @@ function TodoList() {
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
+  const [pendingTaskId, setPendingTaskId] = useState(null)
 
   // Carrega as tarefas do usuário quando a lista aparece na tela.
   useEffect(() => {
@@ -53,6 +54,23 @@ function TodoList() {
     }
   }
 
+  // Apaga a tarefa na API e remove o card da lista quando a operação dá certo.
+  async function handleDeleteTask(taskId) {
+    setError('')
+    setPendingTaskId(taskId)
+
+    try {
+      await deleteTask(taskId)
+      setTasks((currentTasks) =>
+        currentTasks.filter((task) => task.id !== taskId),
+      )
+    } catch (requestError) {
+      setError(getErrorMessage(requestError))
+    } finally {
+      setPendingTaskId(null)
+    }
+  }
+
   return (
     <div className="todo-layout">
       <section className="todo-create-card" aria-labelledby="create-task-title">
@@ -71,6 +89,8 @@ function TodoList() {
 
         <TaskList
           isLoading={isLoading}
+          onDeleteTask={handleDeleteTask}
+          pendingTaskId={pendingTaskId}
           tasks={tasks}
         />
       </section>

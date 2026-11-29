@@ -1,4 +1,7 @@
-function TaskList({ isLoading, tasks }) {
+import TrashButton from './TrashButton.jsx'
+import '../styles/TaskList.css'
+
+function TaskList({ isLoading, onDeleteTask, pendingTaskId, tasks }) {
   if (isLoading) {
     return <p className="todo-message">Carregando tarefas...</p>
   }
@@ -11,6 +14,11 @@ function TaskList({ isLoading, tasks }) {
     <ul className="todo-items">
       {tasks.map((task) => (
         <li className="todo-item" key={task.id}>
+          <TrashButton
+            disabled={pendingTaskId === task.id}
+            onClick={() => onDeleteTask(task.id)}
+            taskTitle={task.title}
+          />
           <h3 className="todo-task-title">{task.title}</h3>
           {task.description && (
             <p className="todo-task-description">{task.description}</p>
