@@ -1,0 +1,101 @@
+.edit-task-page {
+  align-items: center;
+  background: #fff3e8;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.edit-task-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(124 45 18 / 10%);
+  max-width: 520px;
+  padding: 28px;
+  width: 100%;
+}
+
+.edit-task-card h1 {
+  color: #431407;
+  font-size: 26px;
+  margin: 0 0 24px;
+}
+
+.edit-task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-task-form label {
+  color: #44403c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.edit-task-form input,
+.edit-task-form textarea {
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  font: inherit;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  resize: vertical;
+  width: 100%;
+}
+
+.edit-task-form input:focus,
+.edit-task-form textarea:focus {
+  border-color: #f97316;
+  outline: 2px solid #fed7aa;
+}
+
+.edit-task-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.edit-task-save,
+.edit-task-cancel {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+
+.edit-task-save {
+  background: #ea580c;
+  color: #fff;
+}
+
+.edit-task-save:hover:not(:disabled) {
+  background: #c2410c;
+}
+
+.edit-task-save:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.edit-task-cancel {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.edit-task-cancel:hover {
+  background: #fed7aa;
+}
+
+.edit-task-error {
+  color: #b91c1c;
+}
+
+@media (max-width: 480px) {
+  .edit-task-card {
+    padding: 22px;
+  }
+}

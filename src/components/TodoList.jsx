@@ -9,7 +9,7 @@ function getErrorMessage(error) {
   return 'Não foi possível conectar à API. Tente novamente.'
 }
 
-function TodoList() {
+function TodoList({ onEditTask }) {
   const [tasks, setTasks] = useState([])
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
@@ -90,6 +90,7 @@ function TodoList() {
         <TaskList
           isLoading={isLoading}
           onDeleteTask={handleDeleteTask}
+          onEditTask={onEditTask}
           pendingTaskId={pendingTaskId}
           tasks={tasks}
         />
