@@ -2,6 +2,16 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## API
+
+The API client is available from `src/api`. Set `VITE_API_BASE_URL` to the backend API root (defaults to `/api`), then import the functions you need:
+
+```js
+import { login, getTasks, createTask } from './api'
+```
+
+Successful login and registration store the returned token in `localStorage`; task requests send it as a Bearer token. Use `logout()` to remove it. Failed HTTP requests throw `ApiError`, which includes the response status and data.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
