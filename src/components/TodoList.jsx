@@ -1,0 +1,81 @@
+import { useEffect, useState } from 'react'
+import { ApiError, createTask, getTasks } from '../api'
+import CreateTaskForm from './CreateTaskForm.jsx'
+import TaskList from './TaskList.jsx'
+import '../styles/TodoList.css'
+
+function getErrorMessage(error) {
+  if (error instanceof ApiError) return error.message
+  return 'Não foi possível conectar à API. Tente novamente.'
+}
+
+function TodoList() {
+  const [tasks, setTasks] = useState([])
+  const [error, setError] = useState('')
+  const [isLoading, setIsLoading] = useState(true)
+  const [isSaving, setIsSaving] = useState(false)
+
+  // Carrega as tarefas do usuário quando a lista aparece na tela.
+  useEffect(() => {
+    async function loadTasks() {
+      try {
+        const result = await getTasks()
+        setTasks(result)
+      } catch (requestError) {
+        setError(getErrorMessage(requestError))
+      } finally {
+        setIsLoading(false)
+      }
+    }
+
+    loadTasks()
+  }, [])
+
+  // Cria a tarefa e informa ao formulário se ela foi salva.
+  async function handleCreateTask(title, description) {
+    setError('')
+    setIsSaving(true)
+
+    try {
+      const newTask = await createTask({
+        title: title.trim(),
+        description: description.trim(),
+        done: false,
+      })
+
+      setTasks((currentTasks) => [newTask, ...currentTasks])
+      return true
+    } catch (requestError) {
+      setError(getErrorMessage(requestError))
+      return false
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  return (
+    <div className="todo-layout">
+      <section className="todo-create-card" aria-labelledby="create-task-title">
+        <h2 id="create-task-title">Criar tarefa</h2>
+        <CreateTaskForm onCreate={handleCreateTask} isSaving={isSaving} />
+      </section>
+
+      <section className="todo-tasks-panel" aria-labelledby="todo-list-title">
+        <h2 id="todo-list-title">Minhas tarefas</h2>
+
+        {error && (
+          <p className="todo-error" role="alert">
+            {error}
+          </p>
+        )}
+
+        <TaskList
+          isLoading={isLoading}
+          tasks={tasks}
+        />
+      </section>
+    </div>
+  )
+}
+
+export default TodoList
