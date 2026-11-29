@@ -7,7 +7,7 @@
   cursor: pointer;
   display: flex;
   justify-content: center;
-  left: 8px;
+  right: 8px;
   padding: 5px;
   position: absolute;
   bottom: 8px;

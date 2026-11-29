@@ -14,18 +14,29 @@
 }
 
 .todo-item {
-  background: #fffaf5;
+  background: linear-gradient(145deg, #fffdfa, #fff6ed);
   border: 1px solid #fed7aa;
-  border-radius: 10px;
-  padding: 40px 14px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(124 45 18 / 7%);
+  padding: 14px 14px 40px;
   position: relative;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.todo-item:hover {
+  box-shadow: 0 6px 14px rgb(124 45 18 / 12%);
+  transform: translateY(-2px);
 }
 
 .todo-task-title {
   color: #431407;
-  font-size: 16px;
+  font-size: 20px;
+  font-weight: 700;
   margin: 0;
   overflow-wrap: anywhere;
+  padding: 0 28px;
   text-align: center;
 }
 

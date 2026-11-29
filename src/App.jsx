@@ -1,11 +1,14 @@
 import { useState } from 'react'
+import { hasAuthToken } from './api'
 import EditTask from './pages/EditTask.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('login')
+  const [currentPage, setCurrentPage] = useState(() =>
+    hasAuthToken() ? 'home' : 'login',
+  )
   const [selectedTaskId, setSelectedTaskId] = useState(null)
 
   // Guarda a tarefa escolhida e abre a tela de edição.

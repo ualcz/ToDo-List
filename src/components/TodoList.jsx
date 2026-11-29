@@ -79,8 +79,6 @@ function TodoList({ onEditTask }) {
       </section>
 
       <section className="todo-tasks-panel" aria-labelledby="todo-list-title">
-        <h2 id="todo-list-title">Minhas tarefas</h2>
-
         {error && (
           <p className="todo-error" role="alert">
             {error}

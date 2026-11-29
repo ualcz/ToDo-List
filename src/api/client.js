@@ -33,6 +33,11 @@ function getAuthToken() {
   return window.localStorage.getItem(TOKEN_KEY)
 }
 
+// Informa se existe uma sessão salva para manter a pessoa conectada ao recarregar.
+export function hasAuthToken() {
+  return Boolean(getAuthToken())
+}
+
 // Tenta encontrar uma mensagem útil no erro; se não houver, informa o código HTTP.
 function getErrorMessage(data, status) {
   if (typeof data === 'string' && data) return data
