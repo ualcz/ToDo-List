@@ -35,7 +35,7 @@ jobs:
       - name: Compilar React
         run: npm run build
         env:
-          VITE_API_URL: https://todo-api-0hhb.onrender.com/api
+          VITE_API_BASE_URL: https://todo-api-0hhb.onrender.com/api
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5
