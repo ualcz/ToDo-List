@@ -6,6 +6,7 @@ function TaskList({
   isLoading,
   onDeleteTask,
   onEditTask,
+  onToggleTask,
   pendingTaskId,
   tasks,
 }) {
@@ -20,7 +21,24 @@ function TaskList({
   return (
     <ul className="todo-items">
       {tasks.map((task) => (
-        <li className="todo-item" key={task.id}>
+        <li
+          className={`todo-item${task.done ? ' todo-item-completed' : ''}`}
+          key={task.id}
+        >
+          <label className="todo-complete-control">
+            <input
+              aria-label={
+                task.done
+                  ? `Marcar como não concluída: ${task.title}`
+                  : `Marcar como concluída: ${task.title}`
+              }
+              checked={Boolean(task.done)}
+              disabled={pendingTaskId === task.id}
+              onChange={(event) => onToggleTask(task.id, event.target.checked)}
+              type="checkbox"
+            />
+            <span>{task.done ? 'Concluída' : 'Concluir'}</span>
+          </label>
           <TrashButton
             disabled={pendingTaskId === task.id}
             onClick={() => onDeleteTask(task.id)}

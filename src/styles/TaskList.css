@@ -25,6 +25,46 @@
     transform 0.2s ease;
 }
 
+.todo-item-completed {
+  background: linear-gradient(145deg, #f7fee7, #ecfccb);
+  border-color: #bef264;
+  opacity: 0.82;
+}
+
+.todo-item-completed .todo-task-title,
+.todo-item-completed .todo-task-description {
+  text-decoration: line-through;
+}
+
+.todo-complete-control {
+  align-items: center;
+  bottom: 8px;
+  color: #4d7c0f;
+  cursor: pointer;
+  display: flex;
+  font-size: 12px;
+  gap: 6px;
+  left: 8px;
+  position: absolute;
+}
+
+.todo-complete-control input {
+  accent-color: #65a30d;
+  height: 18px;
+  margin: 0;
+  width: 18px;
+}
+
+.todo-complete-control:has(input:disabled) {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.todo-complete-control input:focus-visible {
+  outline: 2px solid #84cc16;
+  outline-offset: 2px;
+}
+
 .todo-item:hover {
   box-shadow: 0 6px 14px rgb(124 45 18 / 12%);
   transform: translateY(-2px);

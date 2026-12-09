@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ApiError, createTask, deleteTask, getTasks } from '../api'
+import { ApiError, createTask, deleteTask, getTasks, patchTask } from '../api'
 import CreateTaskForm from './CreateTaskForm.jsx'
 import TaskList from './TaskList.jsx'
 import '../styles/TodoList.css'
@@ -71,6 +71,27 @@ function TodoList({ onEditTask }) {
     }
   }
 
+  // Marca ou desmarca a tarefa como concluída sem alterar os outros dados.
+  async function handleToggleTask(taskId, done) {
+    setError('')
+    setPendingTaskId(taskId)
+
+    try {
+      const updatedTask = await patchTask(taskId, { done })
+      setTasks((currentTasks) =>
+        currentTasks.map((task) =>
+          task.id === taskId
+            ? { ...task, ...(updatedTask || {}), done }
+            : task,
+        ),
+      )
+    } catch (requestError) {
+      setError(getErrorMessage(requestError))
+    } finally {
+      setPendingTaskId(null)
+    }
+  }
+
   return (
     <div className="todo-layout">
       <section className="todo-create-card" aria-labelledby="create-task-title">
@@ -89,6 +110,7 @@ function TodoList({ onEditTask }) {
           isLoading={isLoading}
           onDeleteTask={handleDeleteTask}
           onEditTask={onEditTask}
+          onToggleTask={handleToggleTask}
           pendingTaskId={pendingTaskId}
           tasks={tasks}
         />
